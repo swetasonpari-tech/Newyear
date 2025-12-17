@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy New Year Sidhant 🌸</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe4ec, #dbefff);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .page {
+      display: none;
+      background: #ffffff;
+      padding: 38px 30px;
+      border-radius: 32px;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+      max-width: 360px;
+      animation: fadeIn 1.4s ease;
+      z-index: 2;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    h1 {
+      color: #ff6f91;
+      font-size: 2em;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.05em;
+      line-height: 1.7;
+    }
+
+    .emoji {
+      font-size: 2.4em;
+      margin: 12px 0;
+      animation: float 2.2s infinite ease-in-out;
+    }
+
+    button {
+      margin-top: 18px;
+      padding: 10px 26px;
+      border: none;
+      border-radius: 22px;
+      background: #ff6f91;
+      color: #fff;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(255,111,145,0.4);
+    }
+
+    button:hover {
+      background: #ff4f7a;
+    }
+
+    /* Floating flowers */
+    .flower {
+      position: absolute;
+      font-size: 20px;
+      animation: floatFlower 7s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatFlower {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/30/audio_9a2c7e9d41.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <div class="emoji">🌸🎀✨</div>
+    <h1>Happy New Year, Sidhant 🌷</h1>
+    <p>
+      A new year blooms softly 🌼  
+      with gentle smiles 😊  
+      warm moments 🧸  
+      and beautiful hopes ✨
+    </p>
+    <p>
+      May 2026 be kind to you 🤍  
+      calm your heart 🌸  
+      and colour your days 💫
+    </p>
+    <button onclick="nextPage()">Next 🌼</button>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <div class="emoji">🧸🌷💖</div>
+    <h1>A Floral Wish ✨</h1>
+    <p>
+      May happiness bloom around you 😄  
+      success follow gently 🌟  
+      and peace stay forever 🌿
+    </p>
+    <p>
+      Thank you for making my 2025 special 🌸  
+      Let’s welcome 2026 with smiles ✨
+    </p>
+    <div class="emoji">🥂🎉🌼</div>
+    <p style="color:#ff6f91; font-size:0.95em;">
+      — with love & warmth,<br>
+      Swetalina 🌷
+    </p>
+  </div>
+
+  <script>
+    // Auto page switch
+    setTimeout(() => {
+      nextPage();
+    }, 4500);
+
+    function nextPage() {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+      document.getElementById("bgMusic").play();
+    }
+
+    // Floating flowers generator
+    const flowers = ["🌸","🌼","🌷","💐","🌺"];
+    setInterval(() => {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.fontSize = (16 + Math.random() * 16) + "px";
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 7000);
+    }, 700);
+  </script>
+
+</body>
+</html>
